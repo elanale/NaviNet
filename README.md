@@ -5,6 +5,8 @@ A hybrid network intrusion detection system for macOS that combines rule-based p
 Built as a personal project to learn how production IDS systems actually work under the hood.
 
 <img width="2080" height="2484" alt="image" src="https://github.com/user-attachments/assets/fa51ba22-de86-4ea7-85eb-ed142916f130" />
+<img width="2078" height="2492" alt="image" src="https://github.com/user-attachments/assets/a9118140-4577-4791-b8fb-d7c3599d9b2a" />
+
 
 ## What it does
 
