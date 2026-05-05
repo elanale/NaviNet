@@ -1,0 +1,20 @@
+{
+  "feature_cols": [
+    "Destination Port",
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Bwd Packets",
+    "SYN Flag Count"
+  ],
+  "accuracy": 1.0,
+  "malicious_count": 500,
+  "benign_count": 500,
+  "feature_importance": {
+    "Total Length of Bwd Packets": 0.34825636706118596,
+    "Flow Duration": 0.22856567863503038,
+    "Total Backward Packets": 0.19338473666520656,
+    "Destination Port": 0.13055552939242893,
+    "Total Fwd Packets": 0.09197507698270196
+  }
+}

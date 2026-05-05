@@ -1,0 +1,308 @@
+:root {
+  --bg: #0b0f17;
+  --panel: #131a26;
+  --panel-2: #0f1622;
+  --border: #1f2937;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --high: #ef4444;
+  --med: #f59e0b;
+  --low: #10b981;
+  --accent: #38bdf8;
+  --primary: #2563eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  min-height: 100vh;
+}
+
+
+
+
+header {
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-2);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+header h1 {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  text-align: center;
+  font-size: 18px;
+}
+
+header .status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--low);
+  animation: pulse 1.6s infinite;
+}
+.dot.off {
+  background: var(--muted);
+  animation: none;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+section {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+section h2 {
+  margin: 0 0 12px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+}
+
+/* Configuration ---------------------------------------------- */
+.config label {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 12px;
+}
+.config label span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.config input {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: var(--text);
+  font-family: ui-monospace, "SF Mono", monospace;
+  font-size: 12px;
+}
+.config input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+button {
+  padding: 9px 18px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+button:not(:disabled):hover {
+  filter: brightness(1.2);
+}
+button.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+button.danger {
+  background: transparent;
+  border-color: var(--high);
+  color: var(--high);
+}
+
+/* Stats ------------------------------------------------------ */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.stat h3 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+.stat .value {
+  font-size: 26px;
+  font-weight: 700;
+}
+.stat .value.high { color: var(--high); }
+.stat .value.mono { font-size: 14px; font-family: ui-monospace, monospace; }
+
+/* Alerts ----------------------------------------------------- */
+.alert {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--med);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  animation: slideIn 0.2s ease-out;
+}
+
+.footer {
+  text-align: center;
+  padding: 1px;
+  font-size: 20px;
+  color: var(--high);
+}
+
+.alert.high { border-left-color: var(--high); }
+.alert.medium { border-left-color: var(--med); }
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-align: center;
+  letter-spacing: 0.6px;
+}
+.badge.high { background: rgba(239, 68, 68, 0.15); color: var(--high); }
+.badge.medium { background: rgba(245, 158, 11, 0.15); color: var(--med); }
+
+.alert .body .reason { font-weight: 500; margin-bottom: 4px; }
+.alert .body .meta {
+  font-size: 12px;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+}
+.alert .body .ports {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.chip {
+  background: rgba(56, 189, 248, 0.1);
+  color: var(--accent);
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-family: ui-monospace, monospace;
+}
+.alert .time {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 32px;
+  font-size: 13px;
+}
+
+/* Logs ------------------------------------------------------- */
+.logs pre {
+  margin: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  max-height: 200px;
+  overflow-y: auto;
+  font-family: ui-monospace, "SF Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+
+
+
+/* ===== ADD THESE STYLES TO YOUR EXISTING styles.css ===== */
+
+/* Geo info row in alerts */
+.alert .body .geo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+}
+
+.alert .body .geo .flag {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.alert .body .geo .location {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.alert .body .geo .isp {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 11px;
+  padding-left: 8px;
+  border-left: 1px solid var(--border);
+}
+
+/* ML confidence badge inline with reason */
+.ml-badge {
+  display: inline-block;
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-left: 6px;
+  vertical-align: middle;
+  font-family: ui-monospace, monospace;
+}

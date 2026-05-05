@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Port Scan Detector</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🛡️ Port Scan Detector</h1>
+      <div class="status">
+        <span class="dot off" id="status-dot"></span>
+        <span id="status-text">Idle</span>
+      </div>
+    </header>
+
+    <section class="config">
+      <h2>Configuration</h2>
+      <label>
+        <span>Network interface</span>
+        <input id="interface" type="text" value="en0" />
+      </label>
+      <label>
+        <span>Python (venv)</span>
+        <input
+          id="python-path"
+          type="text"
+          value="/Users/elanwygodski/Documents/CSProjects/NaviNet/files/.venv/bin/python3"
+        />
+      </label>
+      <label>
+        <span>Detector script</span>
+        <input
+          id="script-path"
+          type="text"
+          value="/Users/elanwygodski/Documents/CSProjects/NaviNet/files/high_risk_port_detector.py"
+        />
+      </label>
+      <label>
+        <span>Mac password (for sudo)</span>
+        <input id="password" type="password" placeholder="required to capture packets" />
+      </label>
+
+      <div class="actions">
+        <button id="start-btn" class="primary">▶ Start Detector</button>
+        <button id="stop-btn" class="danger" disabled>■ Stop</button>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <h3>Total alerts</h3>
+        <div class="value" id="stat-total">0</div>
+      </div>
+      <div class="stat">
+        <h3>High severity</h3>
+        <div class="value high" id="stat-high">0</div>
+      </div>
+      <div class="stat">
+        <h3>Top attacker</h3>
+        <div class="value mono" id="stat-top">—</div>
+      </div>
+    </section>
+
+    <section class="alerts">
+      <h2>Live alerts</h2>
+      <div id="alerts-list">
+        <div class="empty">No alerts yet. Start the detector and scan from another device.</div>
+      </div>
+    </section>
+
+    <section class="logs">
+      <h2>System log</h2>
+      <pre id="log-output"></pre>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+
+
+
+    <section class="footer">
+      <h1>Created By David Wygodski</h1>
+    </section>
+  </body>
+</html>
